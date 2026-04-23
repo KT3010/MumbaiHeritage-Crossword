@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Mumbai Heritage Crossword</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #fff;
+    margin: 0;
+    padding: 20px;
+  }
+
+  h1 {
+    color: #c8102e;
+  }
+
+  table {
+    border-collapse: collapse;
+    margin: 20px auto;
+  }
+
+  td {
+    width: 9vw;
+    height: 9vw;
+    max-width: 40px;
+    max-height: 40px;
+    border: 1px solid #333;
+  }
+
+  input {
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    border: none;
+    font-size: 18px;
+    text-transform: uppercase;
+  }
+
+  .black {
+    background: #111;
+  }
+
+  .correct {
+    background: #b6f5c0;
+  }
+
+  .wrong {
+    background: #f7b6b6;
+  }
+
+  button {
+    background: #c8102e;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    margin-top: 15px;
+    border-radius: 5px;
+  }
+
+  .clues {
+    text-align: left;
+    max-width: 400px;
+    margin: auto;
+  }
+</style>
+
+</head>
+<body>
+
+<h1>Mumbai Heritage Crossword</h1>
+
+<table id="grid"></table>
+
+<button onclick="checkAnswers()">Check Answers</button>
+
+<div class="clues">
+  <h3>Across</h3>
+  <p>1. Iconic arch monument of Mumbai</p>
+  <p>2. Famous heritage hotel</p>
+  <p>3. Suburb with sea face charm</p>
+  <p>4. Classic café culture</p>
+  <p>5. Original fishing community</p>
+</div>
+
+<script>
+const answers = [
+  ["G","A","T","E","W","A","Y","",""],
+  ["","","T","A","J","","B","U","S"],
+  ["B","A","N","D","R","A","","",""],
+  ["","I","R","A","N","I","","",""],
+  ["K","O","L","I","","T","R","A","M"]
+];
+
+const grid = document.getElementById("grid");
+
+for (let i = 0; i < answers.length; i++) {
+  let row = document.createElement("tr");
+
+  for (let j = 0; j < answers[i].length; j++) {
+    let cell = document.createElement("td");
+
+    if (answers[i][j] === "") {
+      cell.classList.add("black");
+    } else {
+      let input = document.createElement("input");
+      input.maxLength = 1;
+      input.dataset.row = i;
+      input.dataset.col = j;
+      cell.appendChild(input);
+    }
+
+    row.appendChild(cell);
+  }
+
+  grid.appendChild(row);
+}
+
+function checkAnswers() {
+  document.querySelectorAll("input").forEach(input => {
+    let r = input.dataset.row;
+    let c = input.dataset.col;
+    let val = input.value.toUpperCase();
+
+    input.classList.remove("correct", "wrong");
+
+    if (val === answers[r][c]) {
+      input.classList.add("correct");
+    } else {
+      input.classList.add("wrong");
+    }
+  });
+}
+</script>
+
+</body>
+</html>
